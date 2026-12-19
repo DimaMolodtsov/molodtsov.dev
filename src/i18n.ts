@@ -18,11 +18,17 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
+    detection: {
+      order: ["localStorage", "navigator", "htmlTag"],
+      caches: ["localStorage"],
+      lookupLocalStorage: "i18nextLng",
+    },
     fallbackLng: "en",
     interpolation: { escapeValue: false },
     supportedLngs: Object.keys(resources),
   });
 
+document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language;
 i18n.on("languageChanged", (lng) => {
   document.documentElement.lang = lng;
 });
