@@ -96,6 +96,15 @@ src/
   i18n.ts
 ```
 
+## Icons and themes
+
+Monochrome SVG icons belong in `src/assets/icons/`. Register each icon in
+`src/components/ui/Icon.tsx` and render it through the shared `Icon` component;
+it uses the SVG as a mask and inherits `currentColor`, so icons follow the
+active theme automatically. Theme colors are defined as CSS variables in
+`src/App.css` and exposed as Tailwind color utilities. Switch between dark and
+light themes in the header settings menu.
+
 ## Notes
 
 This is intentionally a small static portfolio site that can later grow into a multi-page personal brand site without changing the deployment approach.

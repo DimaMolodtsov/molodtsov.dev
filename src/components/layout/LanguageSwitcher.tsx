@@ -26,7 +26,7 @@ function LanguageSwitcher() {
             onClick={() => i18n.changeLanguage(code)}
             className={
               active
-                ? "w-8 rounded-sm ring-white ring-offset-black cursor-pointer opacity-100 ring-2 ring-offset-2"
+                ? "w-8 rounded-sm ring-menu-fg ring-offset-menu-bg cursor-pointer opacity-100 ring-2 ring-offset-2"
                 : "w-8 rounded-sm cursor-pointer opacity-50 transition hover:opacity-100"
             }
           >

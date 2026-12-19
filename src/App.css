@@ -1,11 +1,118 @@
 @import "tailwindcss";
 
+@theme {
+  --color-app-bg: var(--theme-app-bg);
+  --color-app-fg: var(--theme-app-fg);
+  --color-card-bg: var(--theme-card-bg);
+  --color-card-fg: var(--theme-card-fg);
+  --color-icon-button: var(--theme-icon-button-bg);
+  --color-icon: var(--theme-icon);
+  --color-menu-bg: var(--theme-menu-bg);
+  --color-menu-fg: var(--theme-menu-fg);
+  --color-menu-border: var(--theme-menu-border);
+}
+
+:root {
+  color-scheme: dark;
+  --theme-app-bg: #0b4f4f;
+  --theme-app-fg: #fff;
+  --theme-card-bg: #fff;
+  --theme-card-fg: #000;
+  --theme-card-shadow:
+    0 1.5rem 4rem rgb(255 255 255 / 35%),
+    0 0.25rem 0.75rem rgb(255 255 255 / 20%);
+  --theme-icon-button-bg: #fff;
+  --theme-icon: #000;
+  --theme-menu-bg: #fff;
+  --theme-menu-fg: #171717;
+  --theme-menu-border: rgb(0 0 0 / 15%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --theme-app-bg: #f4f4f5;
+  --theme-app-fg: #171717;
+  --theme-card-bg: #0b4f4f;
+  --theme-card-fg: #fff;
+  --theme-card-shadow:
+    0 1.5rem 4rem rgb(0 0 0 / 35%), 0 0.25rem 0.75rem rgb(0 0 0 / 20%);
+  --theme-icon-button-bg: #0b4f4f;
+  --theme-icon: #fff;
+  --theme-menu-bg: #0b4f4f;
+  --theme-menu-fg: #fff;
+  --theme-menu-border: rgb(255 255 255 / 15%);
+}
+
 @layer base {
   body {
-    @apply bg-black text-white;
+    @apply bg-app-bg text-app-fg;
   }
 
   #root {
     @apply min-h-dvh;
   }
+}
+.business-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  background: var(--theme-card-bg);
+  color: var(--theme-card-fg);
+  box-shadow: var(--theme-card-shadow);
+}
+
+.business-card-lighting {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 18%),
+    transparent 48%,
+    rgb(255 255 255 / 22%)
+  );
+  box-shadow: inset 0 0 1.5rem rgb(0 0 0 / 8%);
+  pointer-events: none;
+}
+
+.business-card-front {
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.business-card-qr {
+  width: clamp(5rem, 22vw, 8rem);
+  flex: none;
+}
+
+.business-card-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.business-card-details h1 {
+  font-size: clamp(1.1rem, 4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.business-card-details p,
+.business-card-details address {
+  margin-top: 0.5rem;
+  font-size: clamp(0.75rem, 2.4vw, 1rem);
+}
+
+.business-card-details a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.business-card-back {
+  justify-content: center;
+  transform: rotateX(180deg);
 }

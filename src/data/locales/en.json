@@ -4,5 +4,21 @@
     "jobTitle": "Frontend Developer",
     "qrAlt": "QR code linking to molodtsov.dev"
   },
-  "header": { "language": "Language" }
+  "header": {
+    "language": "Language",
+    "settings": "Settings",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
+  },
+  "navigation": {
+    "label": "Site navigation",
+    "businessCard": "Business card",
+    "sectionOne": "Section 1",
+    "sectionTwo": "Section 2",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "status": {
+    "inDevelopment": "This site is under development"
+  }
 }

@@ -4,5 +4,21 @@
     "jobTitle": "Frontend-розробник",
     "qrAlt": "QR-код із посиланням на molodtsov.dev"
   },
-  "header": { "language": "Мова" }
+  "header": {
+    "language": "Мова",
+    "settings": "Налаштування",
+    "switchToLight": "Перемкнути на світлу тему",
+    "switchToDark": "Перемкнути на темну тему"
+  },
+  "navigation": {
+    "label": "Навігація сайтом",
+    "businessCard": "Візитка",
+    "sectionOne": "Розділ 1",
+    "sectionTwo": "Розділ 2",
+    "openMenu": "Відкрити меню",
+    "closeMenu": "Закрити меню"
+  },
+  "status": {
+    "inDevelopment": "Сайт у розробці"
+  }
 }
